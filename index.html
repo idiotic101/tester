@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Letter to the Future</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=EB+Garamond:ital@0;1&family=Alex+Brush&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-dark: #1a1714;
+    --bg-dark-edge: #0f0d0b;
+    --paper-top: #ede1c8;
+    --paper-bottom: #cdb98e;
+    --paper-fold: #b9a179;
+    --ink: #2c241c;
+    --ink-soft: #4a3f32;
+    --gold: #b8935a;
+    --gold-bright: #cda868;
+    --scrollbar: #4a443c;
+  }
+
+  *{
+    box-sizing: border-box;
+  }
+
+  html, body{
+    height: 100%;
+    margin: 0;
+  }
+
+  body{
+    background:
+      radial-gradient(ellipse at 50% 0%, #26221d 0%, var(--bg-dark) 45%, var(--bg-dark-edge) 100%);
+    font-family: 'Cormorant Garamond', serif;
+    color: #e7ddc9;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 44px 20px 60px;
+  }
+
+  /* ---------- Header ---------- */
+
+  .page-header{
+    text-align: center;
+    margin-bottom: 34px;
+    flex-shrink: 0;
+  }
+
+  .title-row{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+  }
+
+  .title-row h1{
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    font-size: clamp(28px, 4.4vw, 40px);
+    letter-spacing: 0.04em;
+    margin: 0;
+    color: #f2e9d8;
+  }
+
+  .flourish{
+    width: 68px;
+    height: 14px;
+    flex-shrink: 0;
+    color: var(--gold);
+  }
+
+  .flourish.right{
+    transform: scaleX(-1);
+  }
+
+  .subtitle{
+    margin-top: 10px;
+    font-family: 'EB Garamond', serif;
+    font-size: 16px;
+    letter-spacing: 0.06em;
+    color: #cbb98f;
+  }
+
+  /* ---------- Paper card wrapper ---------- */
+
+  .paper-frame{
+    position: relative;
+    width: min(640px, 92vw);
+    height: min(78vh, 900px);
+    border-radius: 14px;
+    padding: 3px; /* creates the dark bezel around the scroll track */
+    background: linear-gradient(180deg, #201c17, #17140f);
+    box-shadow:
+      0 30px 60px -20px rgba(0,0,0,0.65),
+      0 10px 25px -10px rgba(0,0,0,0.5);
+  }
+
+  .paper-scroll{
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+    border-radius: 12px;
+    background:
+      radial-gradient(120% 90% at 15% 0%, rgba(255,255,255,0.10), transparent 55%),
+      linear-gradient(160deg, var(--paper-top) 0%, #ddc9a1 45%, var(--paper-bottom) 100%);
+    box-shadow:
+      inset 0 0 60px rgba(90, 65, 30, 0.18),
+      inset 0 2px 4px rgba(255,255,255,0.35);
+
+    /* subtle scrollbar */
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar) transparent;
+  }
+
+  .paper-scroll::-webkit-scrollbar{
+    width: 8px;
+  }
+  .paper-scroll::-webkit-scrollbar-track{
+    background: transparent;
+    margin: 12px 0;
+  }
+  .paper-scroll::-webkit-scrollbar-thumb{
+    background: var(--scrollbar);
+    border-radius: 10px;
+  }
+
+  /* paper texture (subtle fibrous noise via layered radial gradients) */
+  .paper-scroll::before{
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(120,90,50,0.05) 0, transparent 3%),
+      radial-gradient(circle at 70% 65%, rgba(120,90,50,0.05) 0, transparent 3%),
+      radial-gradient(circle at 40% 80%, rgba(120,90,50,0.04) 0, transparent 3%),
+      radial-gradient(circle at 85% 15%, rgba(120,90,50,0.04) 0, transparent 3%);
+    background-size: 300px 300px;
+    mix-blend-mode: multiply;
+  }
+
+  /* folded corner */
+  .paper-scroll::after{
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 46px;
+    height: 46px;
+    background: linear-gradient(135deg, transparent 49%, #17140f 50%);
+    box-shadow: -3px 3px 8px rgba(0,0,0,0.35);
+    border-top-right-radius: 12px;
+    pointer-events: none;
+    z-index: 3;
+  }
+
+  .fold-shade{
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 46px;
+    height: 46px;
+    background: linear-gradient(135deg, rgba(0,0,0,0.12) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  /* ---------- Letter content ---------- */
+
+  .letter{
+    position: relative;
+    z-index: 1;
+    padding: 46px 44px 54px;
+    color: var(--ink);
+  }
+
+  .divider{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin: 0 0 34px;
+    color: var(--gold);
+  }
+
+  .divider .line{
+    height: 1px;
+    width: 90px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  .divider .ornament{
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+  }
+
+  .divider.bottom{
+    margin: 30px 0 4px;
+  }
+
+  .letter p{
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    line-height: 1.75;
+    margin: 0 0 24px;
+    color: var(--ink-soft);
+  }
+
+  .letter p.salutation{
+    font-size: 20px;
+    color: var(--ink);
+  }
+
+  .signoff{
+    margin-top: 6px;
+  }
+
+  .signoff p{
+    margin: 0 0 4px;
+  }
+
+  .signature{
+    font-family: 'Alex Brush', cursive;
+    font-size: 34px;
+    color: var(--ink);
+    margin: 2px 0 0;
+    line-height: 1;
+  }
+
+  /* ---------- Responsive ---------- */
+
+  @media (max-width: 560px){
+    .title-row{ gap: 10px; }
+    .flourish{ width: 40px; }
+    .paper-frame{ width: 94vw; height: 74vh; }
+    .letter{ padding: 34px 26px 44px; }
+    .letter p{ font-size: 17.5px; }
+    .divider .line{ width: 55px; }
+  }
+
+  @media (max-width: 380px){
+    .flourish{ display: none; }
+  }
+</style>
+</head>
+<body>
+
+  <header class="page-header">
+    <div class="title-row">
+      <svg class="flourish" viewBox="0 0 68 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <line x1="0" y1="7" x2="50" y2="7" stroke="currentColor" stroke-width="1"/>
+        <circle cx="2" cy="7" r="2" fill="currentColor"/>
+        <path d="M46 2 L58 7 L46 12" stroke="currentColor" stroke-width="1" fill="none"/>
+      </svg>
+      <h1>A Letter to Gaurav</h1>
+      <svg class="flourish right" viewBox="0 0 68 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <line x1="0" y1="7" x2="50" y2="7" stroke="currentColor" stroke-width="1"/>
+        <circle cx="2" cy="7" r="2" fill="currentColor"/>
+        <path d="M46 2 L58 7 L46 12" stroke="currentColor" stroke-width="1" fill="none"/>
+      </svg>
+    </div>
+    <p class="subtitle">August 8, 2026</p>
+  </header>
+
+  <div class="paper-frame">
+    <div class="paper-scroll" id="paperScroll">
+      <div class="fold-shade"></div>
+      <div class="letter">
+
+        <div class="divider">
+          <span class="line"></span>
+          <svg class="ornament" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M10 1 C10 6 6 10 1 10 C6 10 10 14 10 19 C10 14 14 10 19 10 C14 10 10 6 10 1 Z" fill="currentColor" opacity="0.85"/>
+          </svg>
+          <span class="line"></span>
+        </div>
+        <p>Ohhhhhhh bhaisahab, yaha hum sab theek thak hai, umeed karta hu udhr bhi sab kuch subh Mangal honga, anyways jokes aside, shubh mangalam bhagvan Vishnu mangalaya gurudarvajha with all due respect dhanyawad, I don't know how when where kaise we got to now each other, kaise hum mile, kaise apna taka bhida, kaise apna bhaichara bna but tune to wo tod diya, dokhebaaz but usko chod, face to face main jo marzi keh lu but deep in my heart, sachi kahu to tu sachi mein badhiya banda hai, and i don't know main kisko dhanyawad bolu for meeting u, being my friend, truly speaking tere jaisa banda phli bar mujhe mila, and i really wanted to meet a person like u, nahi nahi nahi wo nahi jiske pass activa ho but ek golu molu sa panda type, anime dekhne vala, mast bate karne vala, jiske sath mast maze ate rhe zindagi mein aur thoda sa dare devil type bhi mtlb kuch bhi karne ko taiyar ho and yeah mtlb I needed such person in my life, u helped me a lot everywhere, every problem, halhi mein tune mere liye thode se stand liye jo I don't think main kar paunga yet bcz of u know the social anxiety I have, mtlb kafi hat tak theek hui hai growth hui hai but it's still there, but I mreally thankfull for talking on my behalf, phli bar aisa lga ki han shayad thodi si importance hai meri bhi group mein, starting of the group I was content with us four but I think bakiyo ka ana group mein aur acha hi hua, but unme se kisi ke sath bhi akele rehna mere liye kafi badi problem thi and u were there with me standing jiski vajh se awkwardness feel nahi hui mujhe, nahi to trust me I would have really fucked up big time, i was not someone jo ladkiyo ke sath easily bat kar pau, time ke sath teri help ke sath i cope up with that problem and I guess I can stay normal so I just want to say i in the end i m thankfull for u being my friend, for talking with me, for being in the group, and helping me always.</p>
+
+
+        <div class="signoff">
+          <p></p>
+          <p class="signature"></p>
+        </div>
+
+        <div class="divider bottom">
+          <span class="line"></span>
+          <svg class="ornament" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M10 1 C10 6 6 10 1 10 C6 10 10 14 10 19 C10 14 14 10 19 10 C14 10 10 6 10 1 Z" fill="currentColor" opacity="0.85"/>
+          </svg>
+          <span class="line"></span>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
